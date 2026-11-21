@@ -43,24 +43,12 @@ mkdir 01_fastqc/ 02_star/
 
 ### Conda environment
 
-We will be using the following conda environment `conda create -n rnaseq multiqc fastqc star`. It does take a while to install, so be aware of that. We activate it with `conda activate rnaseq`, and we have the following softwares activated. 
+We will be using the following conda environment `conda create -n rnaseq multiqc fastqc star`. It does take a while to install, so be aware of that. We activate it with `conda activate rnaseq`. 
 
 
 <details>
 
-<summary>Tips for collapsed sections</summary>
-
-### You can add a header
-
-You can add text within a collapsed section.
-
-You can add an image or a code block, too.
-
-```ruby
-   puts "Hello World"
-```
-
-</details>
+<summary>Software Details</summary>
 
 
 ```bash
@@ -217,6 +205,11 @@ zipp                         4.1.2            pyh5ded981_0          conda-forge
 zlib-ng                      2.3.3            hce19668_1            conda-forge
 zstd                         1.5.7            hb78ec9c_7            conda-forge
 ```
+
+
+</details>
+
+
 
 
 
