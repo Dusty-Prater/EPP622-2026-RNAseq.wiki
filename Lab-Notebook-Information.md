@@ -43,7 +43,7 @@ mkdir 01_fastqc/ 02_star/ 03_featureCounts/
 
 ### Conda environment
 
-We will be using the following conda environment `conda create -n rnaseq multiqc fastqc star`. It does take a while to install, so be aware of that. We activate it with `conda activate rnaseq`. 
+We will be using the following conda environment `conda create -n rnaseq multiqc fastqc star subread`. It does take a while to install, so be aware of that. We activate it with `conda activate rnaseq`. 
 
 
 <details>
@@ -60,9 +60,9 @@ annotated-types              0.8.0            pyhd8ed1ab_0          conda-forge
 attrs                        26.1.0           pyhcf101f3_0          conda-forge
 bzip2                        1.0.8            hda65f42_10           conda-forge
 c-ares                       1.34.9           hebe6cf0_0            conda-forge
-ca-certificates              2026.10.23       hbd8a1cb_0            conda-forge
+ca-certificates              2026.11.20       hbd8a1cb_0            conda-forge
 cairo                        1.18.6           h9f5ca07_2            conda-forge
-certifi                      2026.10.23       pyhd8ed1ab_3          conda-forge
+certifi                      2026.11.20       pyhd8ed1ab_0          conda-forge
 charset-normalizer           3.5.2            h1114479_0            conda-forge
 click                        8.5.1            pyh5ded981_0          conda-forge
 coloredlogs                  15.0.1           pyhd8ed1ab_4          conda-forge
@@ -176,6 +176,7 @@ rpds-py                      2026.9.1         py315h80d437b_0       conda-forge
 spectra                      0.0.11           pyhd8ed1ab_2          conda-forge
 sqlite                       3.54.1           h3eb755c_1            conda-forge
 star                         2.7.11b          h5814d7d_9            bioconda
+subread                      2.1.1            h577a1d6_0            bioconda
 tiktoken                     0.14.0           py315h1869751_1       conda-forge
 tk                           8.6.13           noxft_h1df4ec4_4      conda-forge
 tqdm                         4.70.1           pyhfa0c392_0          conda-forge
