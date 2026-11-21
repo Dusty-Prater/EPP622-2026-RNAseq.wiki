@@ -281,16 +281,183 @@ So, if we look at this file on our local machine, there are just a few things we
 In our case, we feel pretty good about both metrics, a reasonable level of duplication for RNA-seq and really high quality reads.
 
 
-## Step 2: Trimming
+## Step 2: Mapping
 
 ### Commands
 
-Comments 
+Okay so we are now going to map our reads to our reference genome. If this was data for SNP calling, we would want to trim our reads. We are doing differential gene expression analysis, so we don't care about the exact sequence of nucelotides, so long as they map to our genome. 
 
-```
-commands
+
+### Indexing 
+
+With that in mind, we are going to go ahead and get started. First, we need to index our reads using *STAR*. We can `cd 02_star/` and make a slurm script `nano star_indexing.sh`. Here is the script I made: 
+
+```{bash}
+#!/bin/bash
+#SBATCH --job-name star_index
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=8
+#SBATCH -A ISAAC-UTK0505
+#SBATCH --partition=short
+#SBATCH --qos=short
+#SBATCH --time=02:00:00
+#SBATCH --mail-type=END,FAIL
+#SBATCH --mail-user=dprater6@utk.edu
+
+# Activate the conda environment
+eval "$(conda shell.bash hook)"
+conda activate rnaseq
+
+mkdir -p Star_index
+
+STAR \
+--runMode genomeGenerate \
+--genomeDir ./Star_index \
+--genomeFastaFiles /lustre/isaac24/proj/UTK0505/module4_rnaseq_data/data/reference/GCA_000001735.2_TAIR10.1_genomic.fna \
+--runThreadN 8 \
+--genomeSAindexNbases 12 \
+--sjdbGTFfile /lustre/isaac24/proj/UTK0505/module4_rnaseq_data/data/reference/genomic_modified.gff \
+--sjdbGTFtagExonParentTranscript Parent \
+--sjdbGTFtagExonParentGene gene \
+--sjdbGTFtagExonParentGeneName locus_tag \
+--sjdbOverhang 149
 ```
 
+
+#### Parameter Notey Notes
+
+Here is a list of what the parameters in the `STAR` function do. 
+
+* `--runMode`: *genomeGenerate* mode directs STAR to run genome indices generation job.
+* `--genomeDir`: Path where we will store the indexes 
+* `--genomeFastaFiles`: Path to our genome Multiple reference sequences (chromosomes) are allowed for each fasta file.
+* `--runThreadN`: number of threads (depends on available cores , set at top to match)
+* `--genomeSAindexNbases`: "length (bases) of the SA pre-indexing string. Typically between 10 and 15. Longer strings will use much more memory, but allow faster searches. For small genomes, the parameter –genomeSAindexNbases must be scaled down to min(14, log2(GenomeLength)/2 - 1)." - STAR manual
+* `--sjdbGTFfile`: Path to annotation file `.gtf`. STAR can be run without annotations but is not recommended.In general, for --sjdbGTFfile files STAR only processes lines which have --sjdbGTFfeatureExon (=exon by default) in the 3rd field (column). The exons are assigned to the transcripts using parent-child relationship defined by the --sjdbGTFtagExonParentTranscript (=transcript id by default) GTF/GFF attribute.
+* `--sjdbGTFtagExonParentTranscript`: For GFF3 formatted annotations you need to use "Parent".
+* `--sjdbGTFtagExonParentGene`: GTF attribute name for parent gene ID (default ”gene id” works for GTF files)
+* `--sjdbOverhang` specifies the length of the genomic sequence around the annotated junction to be used in constructing the splice junctions database. This is typically `max(Read Length) -1` or 100-1 = 99, but our reads vary a bit so we will use 149.
+
+#### Output
+
+This took a few minutes to run, and using the `tree` command, you should have something like this in your directory. 
+
+```{bash}
+.
+├── Star_index
+│   ├── Genome
+│   ├── Log.out
+│   ├── SA
+│   ├── SAindex
+│   ├── chrLength.txt
+│   ├── chrName.txt
+│   ├── chrNameLength.txt
+│   ├── chrStart.txt
+│   ├── exonGeTrInfo.tab
+│   ├── exonInfo.tab
+│   ├── geneInfo.tab
+│   ├── genomeParameters.txt
+│   ├── sjdbInfo.txt
+│   ├── sjdbList.fromGTF.out.tab
+│   ├── sjdbList.out.tab
+│   └── transcriptInfo.tab
+├── slurm-6638871.out
+└── star_indexing.sh
+```
+
+### Mapping
+
+Okay now we can map our reads to our reference genome. The following code will map our reads and count them. So let's make our script `nano star_mapping.sh`.
+
+
+```{bash}
+#!/bin/bash
+#SBATCH --job-name star
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=8
+#SBATCH -A ISAAC-UTK0505
+#SBATCH --partition=short
+#SBATCH --qos=short
+#SBATCH --time=02:00:00
+#SBATCH --mail-type=BEGIN,END,FAIL
+#SBATCH --mail-user=dprater6@utk.edu
+#SBATCH --mem=64G
+
+# Activate the conda environment
+eval "$(conda shell.bash hook)"
+conda activate rnaseq
+
+# Run star on each of the sequence sets
+for R1 in /lustre/isaac24/proj/UTK0505/module4_rnaseq_data/data/raw/*1.fastq.gz
+do
+    # Get R2 name by switching the _1 with _2, retaining the full path
+    R2="${R1/_1.fastq/_2.fastq}"
+
+    # Build a short sample name.
+    # Step 1: ${VAR##*/} removes everything up to and including the last "/", i.e. remove path
+    # Step 2: ${VAR%pattern} removes "pattern" from the END, leaving just the sample name
+    SAMPLE="${R1##*/}"
+    SAMPLE="${SAMPLE%_1.fastq.gz}"
+
+    echo "$R1 $R2 $SAMPLE"
+
+    STAR \
+     --genomeDir ./Star_index \
+     --readFilesIn $R1 $R2 \
+     --readFilesCommand zcat \
+     --outFileNamePrefix ${SAMPLE}. \
+     --outSAMtype BAM SortedByCoordinate \
+     --runThreadN 8 \
+     --outTmpDir ./tmp_${SAMPLE}
+
+done
+```
+
+
+#### Parameter Notey Notes
+
+
+* `--genomeDir`: Path for our indexing
+* `--readFilesIn`: /path/to/FASTQ_file (RNA-seq data). - for gzipped files (*.gz) use `--readFilesCommand zcat`
+* `--outFileNamePrefix`: prefix for all output files. You will need to add a period at the end to separate your sample name from STAR's output file extensions.
+* `--outSAMtype`: output filetype (SAM default), we want sorted bam
+* `--runThreadN`: number of threads / cores
+* `--outTmpDir`: path to a directory that will be used as temporary by STAR - good to use when mapping multple samples so there isn't a collision in the tmp dir
+
+#### Output
+
+That took about 40 minutes for me to run. and we have a lot of output in our folder. 
+
+```{bash}
+Col_0h_rep1.Aligned.sortedByCoord.out.bam  Col_0h_rep3.Log.out                        Col_3h_rep2.SJ.out.tab
+Col_0h_rep1.Log.final.out                  Col_0h_rep3.Log.progress.out               Col_3h_rep3.Aligned.sortedByCoord.out.bam
+Col_0h_rep1.Log.out                        Col_0h_rep3.SJ.out.tab                     Col_3h_rep3.Log.final.out
+Col_0h_rep1.Log.progress.out               Col_3h_rep1.Aligned.sortedByCoord.out.bam  Col_3h_rep3.Log.out
+Col_0h_rep1.SJ.out.tab                     Col_3h_rep1.Log.final.out                  Col_3h_rep3.Log.progress.out
+Col_0h_rep2.Aligned.sortedByCoord.out.bam  Col_3h_rep1.Log.out                        Col_3h_rep3.SJ.out.tab
+Col_0h_rep2.Log.final.out                  Col_3h_rep1.Log.progress.out               Star_index
+Col_0h_rep2.Log.out                        Col_3h_rep1.SJ.out.tab                     slurm-6638871.out
+Col_0h_rep2.Log.progress.out               Col_3h_rep2.Aligned.sortedByCoord.out.bam  slurm-6639201.out
+Col_0h_rep2.SJ.out.tab                     Col_3h_rep2.Log.final.out                  star_indexing.sh
+Col_0h_rep3.Aligned.sortedByCoord.out.bam  Col_3h_rep2.Log.out                        star_mapping.sh
+Col_0h_rep3.Log.final.out                  Col_3h_rep2.Log.progress.out
+```
+
+We are going to be interested in our stats files `*.Log.final.out` (stats per sample) and `*.ReadsPerGene.out.tab` (counting stats). 
+
+* Path to stats files: `/lustre/isaac24/proj/UTK0505/dprater6/rna_seq/analysis/02_star`
+
+#### Quality Control 
+
+To make it a bit easier to look at our stats, we can use `multiqc .` and then copy our file to our machine `scp isaac:/lustre/isaac24/proj/UTK0505/dprater6/rna_seq/analysis/02_star/multiqc_report.html ./`  
+
+
+Looking briefly at the output, it looks like we had a high rate of mapping (~98%) and I don't see anything too concerning... 
+
+
+### Results 
+
+* Path to Mapping Stats File: `/lustre/isaac24/proj/UTK0505/dprater6/rna_seq/analysis/02_star/multiqc_report.html`
 
 ## Step 3: Read Mapping
 
