@@ -206,12 +206,54 @@ zstd                         1.5.7            hb78ec9c_7            conda-forge
 
 ### Commands
 
-Comments 
+Okay so we want to get some initial quality control stats on our RNA-seq reads. Let's start by `cd 01_fastqc`. Here we will create our slurm script that will run *fast_qc* on our data: `nano run_fastqc.sh`
 
-```
-commands
+
+```{bash}
+#!/bin/bash
+#SBATCH --job-name fastqc
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=4
+#SBATCH -A ISAAC-UTK0505
+#SBATCH --partition=short
+#SBATCH --qos=short
+#SBATCH --time=02:00:00
+#SBATCH --mail-type=BEGIN,END,FAIL
+#SBATCH --mail-user=dprater6@utk.edu
+
+# Activate the conda environment
+eval "$(conda shell.bash hook)"
+conda activate rnaseq
+
+# make output dir if it doesn't already exist
+mkdir -p fastqc_output
+
+# run fastqc on all files: since we didn't link our data to our folders, we need to give it the full path
+fastqc --outdir ./fastqc_output -t 4 /lustre/isaac24/proj/UTK0505/module4_rnaseq_data/data/raw/*.fastq.gz
+
+# summarize with multiqc
+multiqc ./fastqc_output
 ```
 
+
+And with that script we can run `sbatch run_fastqc.sh`. It took my script about 15 minutes to run, but others say it took around 20 minutes. You can check your progress with `squeue --me`. Since we have relatively few samples, I also ran `tree` every few minutes to see the files start to populate. 
+
+
+Once it is done, we should see the following with the `ls` command. 
+
+```{bash}
+fastqc_output  multiqc_data  multiqc_report.html  run_fastqc.sh  slurm-6613692.out
+```
+
+
+We are then going to `scp` the *multiqc_report* to our local machine. Since I always forget the syntax, here is the command I used. 
+
+```bash
+scp isaac:/lustre/isaac24/proj/UTK0505/dprater6/rna_seq/analysis/01_fastqc/*html ./
+```
+
+
+* Path to MultiQC File: `/lustre/isaac24/proj/UTK0505/dprater6/rna_seq/analysis/01_fastqc/multiqc_report.html`
 
 ### Results
 
@@ -266,6 +308,9 @@ commands
 
 
 ### Results
+
+* Path to MultiQC File: `/lustre/isaac24/proj/UTK0505/dprater6/rna_seq/analysis/01_fastqc/multiqc_report.html`
+
 
 
 ## Directory structure
