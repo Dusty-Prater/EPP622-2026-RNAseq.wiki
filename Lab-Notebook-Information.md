@@ -36,7 +36,7 @@ mkdir rnaseq
 cd rnaseq
 mkdir analysis/  raw_data/
 cd analysis
-mkdir 01_fastqc/
+mkdir 01_fastqc/ 02_star/
 
 
 ```
@@ -253,9 +253,14 @@ scp isaac:/lustre/isaac24/proj/UTK0505/dprater6/rna_seq/analysis/01_fastqc/*html
 ```
 
 
-* Path to MultiQC File: `/lustre/isaac24/proj/UTK0505/dprater6/rna_seq/analysis/01_fastqc/multiqc_report.html`
 
 ### Results
+
+* Path to MultiQC File: `/lustre/isaac24/proj/UTK0505/dprater6/rna_seq/analysis/01_fastqc/multiqc_report.html`
+
+So, if we look at this file on our local machine, there are just a few things we want to take note of. It is normal to have a relatively high percentage of duplicated reads (around 50-70%), as there will just be some genes that are always transcribed across all samples. Also check the **Mean Quality Scores** for each set of reads, as you would for short illumnia style reads. There are other diagnostics, but these two are most useful. 
+
+In our case, we feel pretty good about both metrics, a reasonable level of duplication for RNA-seq and really high quality reads.
 
 
 ## Step 2: Trimming
