@@ -25,8 +25,6 @@ Statement about issues encountered or any possible limitations (i.e. can this wo
 
 
 
-
-
 ## Setup
 
 Create directory and symbolically link provided files.
@@ -35,7 +33,7 @@ Create directory and symbolically link provided files.
 commands
 ```
 
-## Step 1: Description 
+## Step 1: Quality Assessment
 
 ### Commands
 
@@ -49,7 +47,7 @@ commands
 ### Results
 
 
-## Step 2: Description
+## Step 2: Trimming
 
 ### Commands
 
@@ -58,6 +56,44 @@ Comments
 ```
 commands
 ```
+
+
+## Step 3: Read Mapping
+
+### Commands
+
+Comments 
+
+```
+commands
+```
+
+
+## Step 4: Quantification
+
+### Commands
+
+Comments 
+
+```
+commands
+```
+
+
+## Step 5: Differential Expression
+
+### Commands
+
+Comments 
+
+```
+commands
+```
+
+
+
+
+
 
 
 ### Results
