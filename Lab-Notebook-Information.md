@@ -3,7 +3,7 @@
 * Name: 
 * Server: 
 * GitHub Wiki URL: 
-* Working Directory: `pwd`
+* Working Directory: `/lustre/isaac24/proj/UTK0505/dprater6/rna_seq`
 
 
 <img width="128" height="109" alt="image" src="https://github.com/user-attachments/assets/70e99bae-1d9e-43d0-85b0-25301bc7f7af"  alt="Description of the figure" width="400" align="left">
@@ -29,10 +29,16 @@ Statement about issues encountered or any possible limitations (i.e. can this wo
 
 ### Directory Structure
 
-We will be working in the directory called `rna`
+We will be working in the directory called `rnaseq` from my home directory. To get our directory set up we did the following commands. 
 
 ```bash
-commands
+mkdir rnaseq
+cd rnaseq
+mkdir analysis/  raw_data/
+cd analysis
+mkdir 01_fastqc/
+
+
 ```
 
 ### Conda environment
