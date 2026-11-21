@@ -263,6 +263,12 @@ We are then going to `scp` the *multiqc_report* to our local machine. Since I al
 scp isaac:/lustre/isaac24/proj/UTK0505/dprater6/rna_seq/analysis/01_fastqc/*html ./
 ```
 
+I am also going to try to clean things up a bit and organize our slurm output files within each step. 
+
+```bash
+mkdir slurm_output_files/
+mv slurm-6613692.out ./slurm_output_files/
+```
 
 
 ### Results
