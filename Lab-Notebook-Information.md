@@ -27,11 +27,19 @@ Statement about issues encountered or any possible limitations (i.e. can this wo
 
 ## Setup
 
-Create directory and symbolically link provided files.
+### Directory Structure
+
+We will be working in the directory called `rna`
 
 ```bash
 commands
 ```
+
+### Conda environment
+
+We will be using the following conda environment `conda create -n rnaseq multiqc fastqc star`. It does take a while to install.
+
+
 
 ## Step 1: Quality Assessment
 
