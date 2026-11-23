@@ -459,15 +459,101 @@ Looking briefly at the output, it looks like we had a high rate of mapping (~98%
 
 * Path to Mapping Stats File: `/lustre/isaac24/proj/UTK0505/dprater6/rna_seq/analysis/02_star/multiqc_report.html`
 
-## Step 3: Read Mapping
+## Step 3: Read Counting
 
 ### Commands
 
-Comments 
+Okay, so our mapping didn't give us the stats we wanted for with read counts. Instead, let's use `featureCounts`. Let's `cd 03_featurecounts/`. Once here, let's use this script, `nano run_feature_counts.sh`. It only took a few minutes to run, once I figured out why it was failing. 
 
+```{bash}
+#!/bin/bash
+#SBATCH --job-name ftrCnts
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=8
+#SBATCH -A ISAAC-UTK0505
+#SBATCH --partition=short
+#SBATCH --qos=short
+#SBATCH --time=02:00:00
+#SBATCH --mail-type=BEGIN,END,FAIL
+#SBATCH --mail-user=dprater6@utk.edu
+
+# Activate the conda environment
+eval "$(conda shell.bash hook)"
+conda activate rnaseq
+
+# Run star on each of the sequence sets
+for BAM in /lustre/isaac24/proj/UTK0505/dprater6/rna_seq/analysis/02_star/*.bam
+do
+
+    # Build a short sample name. ../02_star/Col_0h_rep1Aligned.sortedByCoord.out.bam
+    # Step 1: ${VAR##*/} removes everything up to and including the last "/", i.e. remove path
+    # Step 2: ${VAR%pattern} removes "pattern" from the END, leaving just the sample name
+    SAMPLE="${BAM##*/}"
+    SAMPLE="${SAMPLE%Aligned.sortedByCoord.out.bam}"
+
+    echo "$BAM $SAMPLE"
+
+    featureCounts \
+    -p \
+    -s 2 \
+    -T 8 \
+    -t gene \
+    -g ID \
+    -F GTF \
+    -a /lustre/isaac24/proj/UTK0505/module4_rnaseq_data/data/reference/genomic_modified.gff \
+    -o ${SAMPLE}.counts.txt \
+    $BAM
+done
 ```
-commands
+
+Once it runs, we should have some output like this, that I got from the `ls` command. 
+
+```{bash}
+Col_0h_rep1..counts.txt          Col_3h_rep1..counts.txt
+Col_0h_rep1..counts.txt.summary  Col_3h_rep1..counts.txt.summary
+Col_0h_rep2..counts.txt          Col_3h_rep2..counts.txt
+Col_0h_rep2..counts.txt.summary  Col_3h_rep2..counts.txt.summary
+Col_0h_rep3..counts.txt          run_feature_counts.sh
+Col_0h_rep3..counts.txt.summary  slurm-6650966.out
 ```
+
+
+#### Peaking at our files
+
+I also decdied to peak at the files to see what they were like using the `head -n 20` command for one count file and its summary. 
+
+```{bash}
+# Program:featureCounts v2.1.1; Command:"featureCounts" "-p" "-s" "2" "-T" "8" "-t" "gene" "-g" "ID" "-F" "GTF" "-a" "/lustre/isaac24/proj/UTK0505/module4_rnaseq_data/data/reference/genomic_modified.gff" "-o" "Col_0h_rep1..counts.txt" "/lustre/isaac24/proj/UTK0505/dprater6/rna_seq/analysis/02_star/Col_0h_rep1.Aligned.sortedByCoord.out.bam" 
+Geneid  Chr     Start   End     Strand  Length  /lustre/isaac24/proj/UTK0505/dprater6/rna_seq/analysis/02_star/Col_0h_rep1.Aligned.sortedByCoord.out.bam
+gene-AT1G01010  CP002684.1      3631    5899    +       2269    674
+gene-AT1G01020  CP002684.1      6788    9130    -       2343    692
+gene-AT1G03987  CP002684.1      11101   11372   +       272     0
+gene-AT1G01030  CP002684.1      11649   13714   -       2066    251
+gene-AT1G01040  CP002684.1      23121   31227   +       8107    2028
+gene-AT1G03993  CP002684.1      23312   24099   -       788     0
+gene-AT1G01046  CP002684.1      28500   28706   +       207     0
+```
+
+
+```{bash}
+Status  /lustre/isaac24/proj/UTK0505/dprater6/rna_seq/analysis/02_star/Col_0h_rep1.Aligned.sortedByCoord.out.bam
+Assigned        50121985
+Unassigned_Unmapped     0
+Unassigned_Read_Type    0
+Unassigned_Singleton    0
+Unassigned_MappingQuality       0
+Unassigned_Chimera      0
+Unassigned_FragmentLength       0
+Unassigned_Duplicate    0
+Unassigned_MultiMapping 1423029
+Unassigned_Secondary    0
+Unassigned_NonSplit     0
+Unassigned_NoFeatures   296437
+Unassigned_Overlapping_Length   0
+Unassigned_Ambiguity    143334
+```
+
+And then I ran `multiqc .` on these files from this directory and `scp isaac:/lustre/isaac24/proj/UTK0505/dprater6/rna_seq/analysis/03_featureCounts/*.html ./` to look at the results on my local machine. 
 
 
 ## Step 4: Quantification
