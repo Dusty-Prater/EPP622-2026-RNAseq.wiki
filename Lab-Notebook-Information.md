@@ -558,17 +558,38 @@ And then I ran `multiqc .` on these files from this directory and `scp isaac:/lu
 
 ## Step 4: Differential Expression
 
-Okay, now that we have a raw count file of how many times a gene was expressed, we can jump into `R` and start analyzing the data. You could probably download the files onto your local computer and work with them (since they are relatively small), but I used **[ISAAC On-Demand](https://login2.isaac.utk.edu/pun/sys/dashboard)**
+Okay, now that we have a raw count file of how many times a gene was expressed, we can jump into `R` and start analyzing the data. You could probably download the files onto your local computer and work with them (since they are relatively small), but I used **[ISAAC On-Demand](https://login2.isaac.utk.edu/pun/sys/dashboard)** with the following parameters: 
 
-### Commands
+* Account: ISAAC-UTK0505
+* Partition: short
+* QOS: short
+* Hours: 3
+* Cores: 4
+* Working directory: `/lustre/isaac24/proj/UTK0505/dprater6/04_deseq2`  (Note: I did try this directory first, but the R commands wouldn't work, so I ended up changing it below in R)
+* Leave the rest alone
 
-Comments 
+Once R loaded up, I made a markdown document (as I prefer it to the R script). I have included a copy of the Rmd file here and the knitted html file here. I will also include my code below with some additional commentary. 
 
+### R Commands
+
+# Library Setup 
+
+The first thing we are going to do is to load in our libraries for this analysis. 
+
+```{r, warning=FALSE, message=FALSE}
+#Lets tell R where to find all the packages then load them all up
+.libPaths(c("/lustre/isaac24/proj/UTK0505/module4_rnaseq_data/R"))
+library(tidyverse)
+library(tximport)
+library(GenomicFeatures)
+library(txdbmaker)
+library(pheatmap)
+library(DESeq2)
+library(apeglm)
+library(EnhancedVolcano)
+library(ggpubr)
+library(pheatmap)
 ```
-commands
-```
-
-
 
 
 
