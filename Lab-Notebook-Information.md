@@ -565,7 +565,7 @@ Okay, now that we have a raw count file of how many times a gene was expressed, 
 * QOS: short
 * Hours: 3
 * Cores: 4
-* Working directory: `/lustre/isaac24/proj/UTK0505/dprater6/04_deseq2`  (Note: I did try this directory first, but the R commands wouldn't work, so I ended up changing it below in R)
+* Working directory: `/lustre/isaac24/proj/UTK0505/dprater6/04_deseq2`  
 * Leave the rest alone
 
 Once R loaded up, I made a markdown document (as I prefer it to the R script). I have included a copy of the Rmd file here and the knitted html file here. I will also include my code below with some additional commentary. 
@@ -592,17 +592,15 @@ library(pheatmap)
 ```
 
 #### Check our working directory
-So this is where I had to change to a different working directory. I kept getting weird errors, when I tried to run 
 
 ```{r}
 count_files <- list.files("../3_featureCounts", pattern = "\\.counts\\.txt$", full.names = TRUE)
 ```
-Changing it seemed to work, it just means I will need to move over some things
 
 
 ```{r}
 getwd()
-setwd("/lustre/isaac24/proj/UTK0505/dprater6/rna_seq/analysis/03_featureCounts")
+setwd("/lustre/isaac24/proj/UTK0505/dprater6/rna_seq/analysis/04_deseq2")
 ```
 
 
