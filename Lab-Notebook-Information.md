@@ -572,7 +572,7 @@ Once R loaded up, I made a markdown document (as I prefer it to the R script). I
 
 ### R Commands
 
-# Library Setup 
+#### Library Setup 
 
 The first thing we are going to do is to load in our libraries for this analysis. 
 
@@ -591,7 +591,19 @@ library(ggpubr)
 library(pheatmap)
 ```
 
+#### Check our working directory
+So this is where I had to change to a different working directory. I kept getting weird errors, when I tried to run 
 
+```{r}
+count_files <- list.files("../3_featureCounts", pattern = "\\.counts\\.txt$", full.names = TRUE)
+```
+Changing it seemed to work, it just means I will need to move over some things
+
+
+```{r}
+getwd()
+setwd("/lustre/isaac24/proj/UTK0505/dprater6/rna_seq/analysis/03_featureCounts")
+```
 
 
 
