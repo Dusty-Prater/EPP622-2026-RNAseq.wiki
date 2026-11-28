@@ -459,7 +459,7 @@ Looking briefly at the output, it looks like we had a high rate of mapping (~98%
 
 * Path to Mapping Stats File: `/lustre/isaac24/proj/UTK0505/dprater6/rna_seq/analysis/02_star/multiqc_report.html`
 
-## Step 3: Read Counting
+## Step 3: Read Counting and Quantification
 
 ### Commands
 
@@ -556,18 +556,9 @@ Unassigned_Ambiguity    143334
 And then I ran `multiqc .` on these files from this directory and `scp isaac:/lustre/isaac24/proj/UTK0505/dprater6/rna_seq/analysis/03_featureCounts/*.html ./` to look at the results on my local machine. 
 
 
-## Step 4: Quantification
+## Step 4: Differential Expression
 
-### Commands
-
-Comments 
-
-```
-commands
-```
-
-
-## Step 5: Differential Expression
+Okay, now that we have a raw count file of how many times a gene was expressed, we can jump into `R` and start analyzing the data. You could probably download the files onto your local computer and work with them (since they are relatively small), but I used **[ISAAC On-Demand](https://login2.isaac.utk.edu/pun/sys/dashboard)**
 
 ### Commands
 
