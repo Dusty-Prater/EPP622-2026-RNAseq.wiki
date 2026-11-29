@@ -594,7 +594,9 @@ library(pheatmap)
 #### Check our working directory
 
 ```{r}
-count_files <- list.files("../3_featureCounts", pattern = "\\.counts\\.txt$", full.names = TRUE)
+count_files <- list.files("../3_featureCounts", 
+                           pattern = "\\.counts\\.txt$",
+                           full.names = TRUE)
 ```
 
 
@@ -605,7 +607,73 @@ setwd("/lustre/isaac24/proj/UTK0505/dprater6/rna_seq/analysis/04_deseq2")
 
 
 
-### Results
+
+#### Load counts, metadata, and create deseq objects
+
+```{r}
+
+count_files <- list.files("../03_featureCounts", pattern = "\\.counts\\.txt$",
+                          full.names = TRUE)
+
+# derive clean sample names from file names (strip path + suffix)
+
+sample_names <- gsub("\\.counts\\.txt$", "", basename(count_files))
+sample_names
+
+
+```
+
+```{r}
+# featureCounts output format:
+#   line 1  = "# Program:featureCounts ..." comment (skip with comment.char)
+#   header  = Geneid, Chr, Start, End, Strand, Length, <bam path>  (one sample per file)
+# We only need the Geneid (col 1) and the count column (last column, named
+# after the bam file path used in the featureCounts command).
+count_list <- lapply(count_files, function(f) {
+  tab <- read.table(f, header = TRUE, sep = "\t", row.names = 1,
+                    comment.char = "#", check.names = FALSE)
+  tab[[ncol(tab)]]          # last column = counts for this sample's bam
+})
+
+count_matrix <- as.data.frame(count_list)
+colnames(count_matrix) <- sample_names
+
+# gene ids (same order/genes across all featureCounts files)
+gene_ids <- rownames(read.table(count_files[1], header = TRUE, sep = "\t",
+                                row.names = 1, comment.char = "#",
+                                check.names = FALSE))
+rownames(count_matrix) <- gene_ids
+
+# make sure counts are integers for DESeq2
+count_matrix[] <- lapply(count_matrix, as.integer)
+
+head(count_matrix)
+
+```
+
+#### Build Meta Data File 
+
+```{r}
+#AI helped with this step. Orignal code was giving me a data frame full of NA's so it made a patterns and use "\\1" to get extract relevant information 
+
+pattern <- "^Col_(0h|3h)_rep([0-9]+)[.]?$"
+
+
+samples <- data.frame(
+  sample_id = sample_names,
+  time      = sub(pattern, "\\1", sample_names),
+  replicate = as.integer(sub(pattern, "\\2", sample_names))
+)
+
+samples <- samples %>% 
+  mutate(time = as.factor(time)) #Sanity check, R treats it as a character by default, and it didn't seem to change anything. But to be safe, I mutated it to factor
+
+
+samples
+
+```
+
+# Results
 
 * Path to MultiQC File: `/lustre/isaac24/proj/UTK0505/dprater6/rna_seq/analysis/01_fastqc/multiqc_report.html`
 
