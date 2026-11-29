@@ -568,7 +568,7 @@ Okay, now that we have a raw count file of how many times a gene was expressed, 
 * Working directory: `/lustre/isaac24/proj/UTK0505/dprater6/04_deseq2`  
 * Leave the rest alone
 
-Once R loaded up, I made a markdown document (as I prefer it to the R script). I have included a copy of the Rmd file here and the knitted html file here. I will also include my code below with some additional commentary. 
+Once R loaded up, I made a markdown document (as I prefer it to the R script). I have included a copy of the Rmd file here and the knitted html file here. I will also include my code below with some additional commentary. I saved all the figures as PDF files (`scp isaac:/lustre/isaac24/proj/UTK0505/dprater6/rna_seq/analysis/04_deseq2/*.pdf ./`) and will insert them below the appropriate code chunks. 
 
 ### R Commands
 
