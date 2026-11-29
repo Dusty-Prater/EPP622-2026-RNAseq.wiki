@@ -688,7 +688,7 @@ dds <- DESeq(dds)
 plotDispEsts(dds)
 ```
 
-<img width="256" height="218" alt="image" src="https://github.com/user-attachments/assets/ee45e20b-818b-4c0c-8ed4-f65f55095f72"  alt="Description of the figure" width="400" align="left">
+<img width="384" height="327" alt="image" src="https://github.com/user-attachments/assets/ee45e20b-818b-4c0c-8ed4-f65f55095f72"  alt="Description of the figure" width="400" align="left">
 
 Pretty Plot.  
 
