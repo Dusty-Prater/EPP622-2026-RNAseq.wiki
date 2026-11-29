@@ -673,6 +673,186 @@ samples
 
 ```
 
+#### Build the DESeq2 object
+
+
+```{r}
+
+dds <- DESeqDataSetFromMatrix(
+  countData = count_matrix,
+  colData   = samples,
+  design    = ~ time)
+
+
+dds <- DESeq(dds)
+# plot dispersion (I did some GUI interaction steps to save this as a PDF.)
+plotDispEsts(dds)
+
+
+```
+
+###### Summarize results
+
+
+```{r}
+# our simple model lets us make a very simple results object
+res <- results(dds)
+
+head(res)
+```
+
+```{r}
+summary(res)
+```
+
+
+
+```{r}
+# order the results by smallest padj, then largest absolute log change
+res_ord <- res[order(res$padj, -abs(res$log2FoldChange)),]
+head(res_ord)
+
+```
+
+##### Save for safety
+```{r}
+# save the file
+write.csv(res_ord, file="star_featurecounts_results.csv")
+
+```
+
+#### Variance Stablizing Transformation
+
+So all of our data we just worked with is worthless beyond this step. To get it to something usable (like a PCA), we need to do some transformations. 
+```{r}
+# get a list of the groupings (to use in contrasts if > 2 groups are in your design)
+resultsNames(dds)
+
+# perform variance stabilization transformation (move data to a scale less influenced by highly expressed genes)
+vsd <- vst(dds)
+
+# plot a PCA using the vst object, color groups by time (0 vs. 3 hours)
+plotPCA(vsd, intgroup = c("time"))
+
+```
+
+
+
+```{r}
+# create a contrast with alpha cutoff (first list item is condition from samples object)
+res_time <- results(dds, alpha = 0.05, contrast = c("time", "3h", "0h"))
+
+  ## Note: We are saying which genes are different in group 3hrs relative to group 0hrs here. 
+
+# make a MA plot of differential expression
+plotMA(res_time, ylim=c(-12,12))
+
+```
+
+
+```{r}
+# now create a contrast in the opposite direction
+res_time <- results(dds, alpha = 0.05, contrast = c("time", "0h", "3h"))
+
+# does the MA plot look identical?
+plotMA(res_time, ylim=c(-12,12))
+```
+
+```{r}
+res_sig <- as.data.frame(res[ which(res$padj < 0.05),])
+
+# ...and sort based on log2fold values ()
+res_sig <- res_sig[order(res_sig$padj, -abs(res_sig$log2FoldChange)),]
+
+# write the significant results to file
+write.csv(res_sig, file="star_featurecounts_sig_results.csv")
+
+#### make a ugly/busy volcano plot
+EnhancedVolcano(res, x = 'log2FoldChange',
+                title = 'Expressed Genes after 3 hrs',
+                lab = row.names(res),
+                pCutoff = 1e-100,
+                FCcutoff = 2,
+                y = 'padj',)
+
+
+```
+
+
+```{r}
+# make a slighlty prettier volcano plot
+EnhancedVolcano(res, x = 'log2FoldChange',
+                title = 'Expressed Genes after 3 hrs',
+                lab = rep(NA, nrow(res)),
+                pCutoff = 1e-200,
+                FCcutoff = 2,
+                col=c('#9498A0FF', '#9C6B4EFF', '#4269D0FF', 'red3'),
+                y = 'padj',)
+
+```
+
+
+
+
+```{r}
+# Lots of possible adjustments, see https://bioconductor.org/packages/3.23/bioc/vignettes/EnhancedVolcano/inst/doc/EnhancedVolcano.html#modify-cut-offs-for-log2fc-and-p-value-specify-title-adjust-point-and-label-size
+
+# create a plot for a single gene using the normalized counts
+plotCounts(dds, gene="gene-AT4G25480", intgroup="time")
+
+# these can get far more complex, e.g. https://www.ncbi.nlm.nih.gov/core/lw/2.0/html/tileshop_pmc/tileshop_pmc_inline.html?title=Click%20on%20image%20to%20zoom&p=PMC3&id=7059448_fpls-11-00180-g001.jpg
+
+```
+
+```{r}
+# create a heatmap using the vst object from above (top 20 genes based on log2foldChange)
+top_genes <- rownames(res_sig)[head(order(res_sig$padj, -abs(res_sig$log2FoldChange)), 20)]
+
+top_genes
+
+```
+
+
+```{r} 
+mat <- assay(vsd)[top_genes, ]
+mat <- mat - rowMeans(mat)
+mat <- data.frame(mat)
+
+pheatmap(mat, cluster_rows=TRUE, show_rownames=TRUE,
+         cluster_cols=TRUE)
+```
+
+```{r}
+
+# create a heatmap using the vst object from above (top 20 genes based on log2foldChange)
+top_genes <- rownames(res_sig)[head(order(res_sig$padj, -abs(res_sig$log2FoldChange)), 50)]
+top_genes
+
+```
+
+```{r}
+mat <- assay(vsd)[top_genes, ]
+mat <- mat - rowMeans(mat)
+mat <- data.frame(mat)
+
+pheatmap(mat, cluster_rows=TRUE, show_rownames=TRUE,
+         cluster_cols=TRUE)
+
+```
+
+
+
+```{r, eval=FALSE}
+plotMA(res_time, ylim=c(-12,12))
+
+# run this, then click on a point on the plot, be sure to hit "Finish" in the upper right of the plot
+idx <- identify(res$baseMean, res$log2FoldChange)
+
+# now see the gene name of that point
+rownames(res)[idx]
+
+```
+
 # Results
 
 * Path to MultiQC File: `/lustre/isaac24/proj/UTK0505/dprater6/rna_seq/analysis/01_fastqc/multiqc_report.html`
