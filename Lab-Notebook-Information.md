@@ -677,7 +677,6 @@ samples
 
 
 ```{r}
-
 dds <- DESeqDataSetFromMatrix(
   countData = count_matrix,
   colData   = samples,
@@ -687,9 +686,9 @@ dds <- DESeqDataSetFromMatrix(
 dds <- DESeq(dds)
 # plot dispersion (I did some GUI interaction steps to save this as a PDF.)
 plotDispEsts(dds)
-
-
 ```
+<img width="625" height="466" alt="image" src="https://github.com/user-attachments/assets/ee45e20b-818b-4c0c-8ed4-f65f55095f72" />
+
 
 ###### Summarize results
 
