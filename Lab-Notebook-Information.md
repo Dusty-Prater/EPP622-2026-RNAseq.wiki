@@ -743,6 +743,7 @@ vsd <- vst(dds)
 plotPCA(vsd, intgroup = c("time"))
 
 ```
+<img width="626" height="200" alt="image" src="https://github.com/user-attachments/assets/b2b4aa8e-840d-4e3a-85d2-547b09549004" />
 
 
 
