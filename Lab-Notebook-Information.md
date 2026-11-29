@@ -732,6 +732,13 @@ write.csv(res_ord, file="star_featurecounts_results.csv")
 #### Variance Stablizing Transformation
 
 So all of our data we just worked with is worthless beyond this step. To get it to something usable (like a PCA), we need to do some transformations. 
+
+
+##### PCA 
+
+Let's make a PCA. The pdf file is here. What we are trying to do with a PCA is to take high-dimensional data and compress it into smaller dimensions so we can start to look for patterns. Since our model is pretty simple, we should see two groups separated by time (our main factor). 
+
+
 ```{r}
 # get a list of the groupings (to use in contrasts if > 2 groups are in your design)
 resultsNames(dds)
@@ -746,6 +753,7 @@ plotPCA(vsd, intgroup = c("time"))
 <img width="626" height="200" alt="image" src="https://github.com/user-attachments/assets/b2b4aa8e-840d-4e3a-85d2-547b09549004" />
 
 
+##### Differential Expression Plots
 
 ```{r}
 # create a contrast with alpha cutoff (first list item is condition from samples object)
@@ -766,6 +774,7 @@ res_time <- results(dds, alpha = 0.05, contrast = c("time", "0h", "3h"))
 # does the MA plot look identical?
 plotMA(res_time, ylim=c(-12,12))
 ```
+##### Volcano Plots
 
 ```{r}
 res_sig <- as.data.frame(res[ which(res$padj < 0.05),])
@@ -787,6 +796,11 @@ EnhancedVolcano(res, x = 'log2FoldChange',
 
 ```
 
+<img width="710" height="416" alt="image" src="https://github.com/user-attachments/assets/0b294f26-85f4-44e7-990b-f4a7692d9fc3" />
+
+
+https://bioconductor.org/packages/3.23/bioc/vignettes/EnhancedVolcano/inst/doc/EnhancedVolcano.html#modify-cut-offs-for-log2fc-and-p-value-specify-title-adjust-point-and-label-size 
+
 
 ```{r}
 # make a slighlty prettier volcano plot
@@ -800,18 +814,24 @@ EnhancedVolcano(res, x = 'log2FoldChange',
 
 ```
 
+<img width="773" height="466" alt="image" src="https://github.com/user-attachments/assets/dc47d860-64ca-4d47-b195-49f29ee0b3db" />
 
 
+##### Single Gene Count Comparison
 
 ```{r}
-# Lots of possible adjustments, see https://bioconductor.org/packages/3.23/bioc/vignettes/EnhancedVolcano/inst/doc/EnhancedVolcano.html#modify-cut-offs-for-log2fc-and-p-value-specify-title-adjust-point-and-label-size
-
 # create a plot for a single gene using the normalized counts
 plotCounts(dds, gene="gene-AT4G25480", intgroup="time")
 
-# these can get far more complex, e.g. https://www.ncbi.nlm.nih.gov/core/lw/2.0/html/tileshop_pmc/tileshop_pmc_inline.html?title=Click%20on%20image%20to%20zoom&p=PMC3&id=7059448_fpls-11-00180-g001.jpg
-
 ```
+
+<img width="786" height="459" alt="image" src="https://github.com/user-attachments/assets/e29737d1-e56c-446b-ba87-2f95d61db99f" />
+
+
+
+##### Heat Maps
+
+**Top 20 Genes**
 
 ```{r}
 # create a heatmap using the vst object from above (top 20 genes based on log2foldChange)
@@ -831,12 +851,15 @@ pheatmap(mat, cluster_rows=TRUE, show_rownames=TRUE,
          cluster_cols=TRUE)
 ```
 
-```{r}
+<img width="659" height="392" alt="image" src="https://github.com/user-attachments/assets/d0417653-1e49-4fbe-95b0-e4ab123a1d60" />
 
-# create a heatmap using the vst object from above (top 20 genes based on log2foldChange)
+
+
+**Top 50 Genes**
+
+```{r}
 top_genes <- rownames(res_sig)[head(order(res_sig$padj, -abs(res_sig$log2FoldChange)), 50)]
 top_genes
-
 ```
 
 ```{r}
@@ -846,10 +869,12 @@ mat <- data.frame(mat)
 
 pheatmap(mat, cluster_rows=TRUE, show_rownames=TRUE,
          cluster_cols=TRUE)
-
 ```
 
+<img width="641" height="433" alt="image" src="https://github.com/user-attachments/assets/767a5d99-9901-4b4e-8916-0326c6c48160" />
 
+
+##### Cool interactive step
 
 ```{r, eval=FALSE}
 plotMA(res_time, ylim=c(-12,12))
