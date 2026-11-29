@@ -690,7 +690,7 @@ plotDispEsts(dds)
 
 <img width="384" height="327" alt="image" src="https://github.com/user-attachments/assets/ee45e20b-818b-4c0c-8ed4-f65f55095f72"  alt="Description of the figure" width="400" align="left">
 
-Pretty Plot.  
+So this is our Dispersion Plot, we have the pdf version [here](https://github.com/Dusty-Prater/EPP622-2026-RNAseq/blob/main/Dispersion_plot_pretty.pdf). We are running this as a diagnostic to make sure our data are behaving normally. The the **black dots** show counts of individual genes (the average of normalized counts) and their estimated dispersal (an aspect similar to but distinct from variance), and the **red trend line** shows the overall trend for all genes. The **black dots with blue circles** are flagged as outliers and ignored for the following analysis; the **blue dots** are the genes that are not considered outliers and kept for the analysis (they also go through the statistical process known as shrinkage). Since most of our points are falling along the fitted line, we feel pretty okay about our model. There are other diagnostics we could get from this plot, but they are a bit over my head. 
 
 
 <br clear="all">
