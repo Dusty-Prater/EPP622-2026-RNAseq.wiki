@@ -36,8 +36,7 @@ mkdir rnaseq
 cd rnaseq
 mkdir analysis/  raw_data/
 cd analysis
-mkdir 01_fastqc/ 02_star/ 03_featureCounts/
-
+mkdir 01_fastqc/ 02_star/ 03_featureCounts/ 04_deseq2/ 05_GO_lab/
 
 ```
 
