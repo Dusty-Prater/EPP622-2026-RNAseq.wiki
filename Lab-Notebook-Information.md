@@ -765,14 +765,21 @@ plotMA(res_time, ylim=c(-12,12))
 
 ```
 
+<img width="629" height="373" alt="image" src="https://github.com/user-attachments/assets/c40e342f-51c9-471c-8d9c-47cebc5c965a" />
+
+
 
 ```{r}
 # now create a contrast in the opposite direction
 res_time <- results(dds, alpha = 0.05, contrast = c("time", "0h", "3h"))
 
-# does the MA plot look identical?
+# does the MA plot look identical? It is mirrored about the y-axis
 plotMA(res_time, ylim=c(-12,12))
 ```
+
+<img width="548" height="335" alt="image" src="https://github.com/user-attachments/assets/d69a437d-78f9-462b-84b5-243096b4e635" />
+
+
 ##### Volcano Plots
 
 ```{r}
