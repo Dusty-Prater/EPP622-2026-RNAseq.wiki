@@ -456,7 +456,8 @@ Looking briefly at the output, it looks like we had a high rate of mapping (~98%
 
 ### Results 
 
-* Path to Mapping Stats File: `/lustre/isaac24/proj/UTK0505/dprater6/rna_seq/analysis/02_star/multiqc_report.html`
+* Path to stats files: `/lustre/isaac24/proj/UTK0505/dprater6/rna_seq/analysis/02_star`
+* Path to MultiQC File for Mapping Stats: `/lustre/isaac24/proj/UTK0505/dprater6/rna_seq/analysis/02_star/multiqc_report.html`
 
 ## Step 3: Read Counting and Quantification
 
