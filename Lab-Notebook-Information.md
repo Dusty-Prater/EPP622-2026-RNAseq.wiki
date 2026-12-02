@@ -893,9 +893,12 @@ rownames(res)[idx]
 
 ```
 
-# Results
+# Results Summarized
 
-* Path to MultiQC File: `/lustre/isaac24/proj/UTK0505/dprater6/rna_seq/analysis/01_fastqc/multiqc_report.html`
+* Path to MultiQC File for Raw Reads: `/lustre/isaac24/proj/UTK0505/dprater6/rna_seq/analysis/01_fastqc/multiqc_report.html`
+* Path to samtools Files for Mapping Stats: `/lustre/isaac24/proj/UTK0505/dprater6/rna_seq/analysis/02_star/`
+* Path to MultiQC File for Mapping Stats: `/lustre/isaac24/proj/UTK0505/dprater6/rna_seq/analysis/02_star/multiqc_report.html`
+
 
 
 
