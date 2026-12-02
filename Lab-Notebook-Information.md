@@ -897,6 +897,176 @@ rownames(res)[idx]
 From `this folder` that holds all my analysis, here is the directory structure (paste the output of: `tree .`):
 
 ```
-#output of tree command:
+.
+└── analysis
+    ├── 01_fastqc
+    │   ├── fastqc_output
+    │   │   ├── Col_0h_rep1_1_fastqc.html
+    │   │   ├── Col_0h_rep1_1_fastqc.zip
+    │   │   ├── Col_0h_rep1_2_fastqc.html
+    │   │   ├── Col_0h_rep1_2_fastqc.zip
+    │   │   ├── Col_0h_rep2_1_fastqc.html
+    │   │   ├── Col_0h_rep2_1_fastqc.zip
+    │   │   ├── Col_0h_rep2_2_fastqc.html
+    │   │   ├── Col_0h_rep2_2_fastqc.zip
+    │   │   ├── Col_0h_rep3_1_fastqc.html
+    │   │   ├── Col_0h_rep3_1_fastqc.zip
+    │   │   ├── Col_0h_rep3_2_fastqc.html
+    │   │   ├── Col_0h_rep3_2_fastqc.zip
+    │   │   ├── Col_3h_rep1_1_fastqc.html
+    │   │   ├── Col_3h_rep1_1_fastqc.zip
+    │   │   ├── Col_3h_rep1_2_fastqc.html
+    │   │   ├── Col_3h_rep1_2_fastqc.zip
+    │   │   ├── Col_3h_rep2_1_fastqc.html
+    │   │   ├── Col_3h_rep2_1_fastqc.zip
+    │   │   ├── Col_3h_rep2_2_fastqc.html
+    │   │   ├── Col_3h_rep2_2_fastqc.zip
+    │   │   ├── Col_3h_rep3_1_fastqc.html
+    │   │   ├── Col_3h_rep3_1_fastqc.zip
+    │   │   ├── Col_3h_rep3_2_fastqc.html
+    │   │   └── Col_3h_rep3_2_fastqc.zip
+    │   ├── multiqc_data
+    │   │   ├── fastqc-status-check-heatmap.txt
+    │   │   ├── fastqc_adapter_content_plot.txt
+    │   │   ├── fastqc_per_base_n_content_plot.txt
+    │   │   ├── fastqc_per_base_sequence_quality_plot.txt
+    │   │   ├── fastqc_per_sequence_gc_content_plot_Counts.txt
+    │   │   ├── fastqc_per_sequence_gc_content_plot_Percentages.txt
+    │   │   ├── fastqc_per_sequence_quality_scores_plot.txt
+    │   │   ├── fastqc_sequence_counts_plot.txt
+    │   │   ├── fastqc_sequence_duplication_levels_plot.txt
+    │   │   ├── fastqc_sequence_length_distribution_plot.txt
+    │   │   ├── llms-full.txt
+    │   │   ├── multiqc.log
+    │   │   ├── multiqc.parquet
+    │   │   ├── multiqc_citations.txt
+    │   │   ├── multiqc_data.json
+    │   │   ├── multiqc_fastqc.txt
+    │   │   ├── multiqc_general_stats.txt
+    │   │   ├── multiqc_software_versions.txt
+    │   │   └── multiqc_sources.txt
+    │   ├── multiqc_report.html
+    │   ├── run_fastqc.sh
+    │   └── slurm_output_files
+    │       └── slurm-6613692.out
+    ├── 02_star
+    │   ├── Col_0h_rep1.Aligned.sortedByCoord.out.bam
+    │   ├── Col_0h_rep1.Log.final.out
+    │   ├── Col_0h_rep1.Log.out
+    │   ├── Col_0h_rep1.Log.progress.out
+    │   ├── Col_0h_rep1.SJ.out.tab
+    │   ├── Col_0h_rep2.Aligned.sortedByCoord.out.bam
+    │   ├── Col_0h_rep2.Log.final.out
+    │   ├── Col_0h_rep2.Log.out
+    │   ├── Col_0h_rep2.Log.progress.out
+    │   ├── Col_0h_rep2.SJ.out.tab
+    │   ├── Col_0h_rep3.Aligned.sortedByCoord.out.bam
+    │   ├── Col_0h_rep3.Log.final.out
+    │   ├── Col_0h_rep3.Log.out
+    │   ├── Col_0h_rep3.Log.progress.out
+    │   ├── Col_0h_rep3.SJ.out.tab
+    │   ├── Col_3h_rep1.Aligned.sortedByCoord.out.bam
+    │   ├── Col_3h_rep1.Log.final.out
+    │   ├── Col_3h_rep1.Log.out
+    │   ├── Col_3h_rep1.Log.progress.out
+    │   ├── Col_3h_rep1.SJ.out.tab
+    │   ├── Col_3h_rep2.Aligned.sortedByCoord.out.bam
+    │   ├── Col_3h_rep2.Log.final.out
+    │   ├── Col_3h_rep2.Log.out
+    │   ├── Col_3h_rep2.Log.progress.out
+    │   ├── Col_3h_rep2.SJ.out.tab
+    │   ├── Col_3h_rep3.Aligned.sortedByCoord.out.bam
+    │   ├── Col_3h_rep3.Log.final.out
+    │   ├── Col_3h_rep3.Log.out
+    │   ├── Col_3h_rep3.Log.progress.out
+    │   ├── Col_3h_rep3.SJ.out.tab
+    │   ├── Star_index
+    │   │   ├── Genome
+    │   │   ├── Log.out
+    │   │   ├── SA
+    │   │   ├── SAindex
+    │   │   ├── chrLength.txt
+    │   │   ├── chrName.txt
+    │   │   ├── chrNameLength.txt
+    │   │   ├── chrStart.txt
+    │   │   ├── exonGeTrInfo.tab
+    │   │   ├── exonInfo.tab
+    │   │   ├── geneInfo.tab
+    │   │   ├── genomeParameters.txt
+    │   │   ├── sjdbInfo.txt
+    │   │   ├── sjdbList.fromGTF.out.tab
+    │   │   ├── sjdbList.out.tab
+    │   │   └── transcriptInfo.tab
+    │   ├── multiqc_data
+    │   │   ├── llms-full.txt
+    │   │   ├── multiqc.log
+    │   │   ├── multiqc.parquet
+    │   │   ├── multiqc_citations.txt
+    │   │   ├── multiqc_data.json
+    │   │   ├── multiqc_general_stats.txt
+    │   │   ├── multiqc_sources.txt
+    │   │   ├── multiqc_star.txt
+    │   │   ├── star_alignment_plot.txt
+    │   │   └── star_summary_table.txt
+    │   ├── multiqc_report.html
+    │   ├── slurm-6638871.out
+    │   ├── slurm-6639201.out
+    │   ├── star_indexing.sh
+    │   └── star_mapping.sh
+    ├── 03_featureCounts
+    │   ├── Col_0h_rep1..counts.txt
+    │   ├── Col_0h_rep1..counts.txt.summary
+    │   ├── Col_0h_rep2..counts.txt
+    │   ├── Col_0h_rep2..counts.txt.summary
+    │   ├── Col_0h_rep3..counts.txt
+    │   ├── Col_0h_rep3..counts.txt.summary
+    │   ├── Col_3h_rep1..counts.txt
+    │   ├── Col_3h_rep1..counts.txt.summary
+    │   ├── Col_3h_rep2..counts.txt
+    │   ├── Col_3h_rep2..counts.txt.summary
+    │   ├── Col_3h_rep3..counts.txt
+    │   ├── Col_3h_rep3..counts.txt.summary
+    │   ├── multiqc_data
+    │   │   ├── featureCounts_assignment_plot.txt
+    │   │   ├── llms-full.txt
+    │   │   ├── multiqc.log
+    │   │   ├── multiqc.parquet
+    │   │   ├── multiqc_citations.txt
+    │   │   ├── multiqc_data.json
+    │   │   ├── multiqc_featurecounts.txt
+    │   │   ├── multiqc_general_stats.txt
+    │   │   └── multiqc_sources.txt
+    │   ├── multiqc_report.html
+    │   ├── run_feature_counts.sh
+    │   ├── slurm-6650966.out
+    │   ├── star_featurecounts_results.csv
+    │   └── star_featurecounts_sig_results.csv
+    ├── 04_deseq2
+    │   ├── Dispersion_plot_pretty.pdf
+    │   ├── Heat_map_plot_top_20_genes_pretty.pdf
+    │   ├── Heat_map_plot_top_50_genes_pretty.pdf
+    │   ├── MA_plot_1_pretty.pdf
+    │   ├── MA_plot_2_pretty.pdf
+    │   ├── PCA_plot_pretty.pdf
+    │   ├── RNA-seq_DRP.Rmd
+    │   ├── RNA-seq_DRP.html
+    │   ├── Volcano_plot_pretty.pdf
+    │   ├── Volcano_plot_ugly.pdf
+    │   ├── gene-AT4G25480_normalized_count_plot.pdf
+    │   ├── star_featurecounts_results.csv
+    │   └── star_featurecounts_sig_results.csv
+    └── 05_GO_lab
+        ├── GO_method_dot_plot_pretty.pdf
+        ├── GO_method_ridge_line_plot_pretty.pdf
+        ├── RNA-seq_GO_lab_DRP.Rmd
+        ├── RNA-seq_GO_lab_DRP_files
+        │   └── figure-html
+        │       ├── unnamed-chunk-4-1.png
+        │       └── unnamed-chunk-5-1.png
+        ├── ath04075.pathview.png
+        ├── ath04075.png
+        ├── ath04075.xml
+        └── star_featurecounts_results_annotated.csv
+
 ```
 
