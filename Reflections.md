@@ -1,5 +1,26 @@
 > 1. Within your list of top DEGs, what is the log 2 fold expression between normal and cold stress for COR and CBF? (See figure 9 in the paper) Are the COR and CBF up or down regulated in the cold stressed samples?
 
+I took the `star_featurecounts_results_annotated.csv` and filtered it in R to only show me rows with "COR" or "CBF" in their Gene Names, which gave me 28 hits and 15 were the actual hits. It looks like almost all of the genes were upregulated in the 3 hr group relative to the 0 hr group. It looks like the genes that were upregulated anywhere from 0.4 to 9.6 on the log fold change scale. This makes sense as these were genes associated with cold stress response. 
+
+| Name | Gene Name | Log2FoldChange | padj |
+|---|:---:|---|---|
+| AT3G57150 | AtCBF5; AtNAP57; CBF5; NAP57; TRUB1 | -0.52044660 | 3.831936e-12 |
+| AT2G42450 | COR15A; LEA24 | 0.26821021 | 1.403357e-01 |
+| AT3G50830 | ATCOR413-PM2; COR413-PM2 | 0.43496338 | 1.386313e-10 |
+| AT2G15970 | ATCOR413-PM1; ATCYP19; COR413-PM1; FL3-5A3; WCOR413; WCOR413-LIKE | 0.56792514 | 2.503481e-19 |
+| AT1G29395 | COR413-TM1; COR413IM1; COR414-TM1; DEG25 | 0.91178086 | 1.389840e-10 |
+| AT5G15970 | AtCor6.6; COR6.6; KIN2 | 1.04382542 | 2.545831e-45 |
+| AT2G42540 | AtCOR15A; COR15; COR15A | 1.54776203 | 2.033079e-11 |
+| AT5G52310 | COR78; LTI140; LTI78; RD29A | 1.85502382 | 1.389520e-112 |
+| AT1G20440 | AtCOR47; COR47; RD17 | 2.21552692 | 0.000000e+00 |
+| AT2G42530 | COR15B | 3.94329746 | 4.527091e-43 |
+| AT5G42900 | COR27 | 5.14709367 | 3.027492e-14 |
+| AT4G33980 | COR28; HUP41 | 6.96986865 | 1.635852e-12 |
+| AT5G51990 | CBF4; DREB1D | 8.76071572 | 2.265255e-58 |
+| AT4G25490 | ATCBF1; CBF1; DREB1B | 9.37111293 | 2.902119e-87 |
+| AT4G25470 | ATCBF2; CBF2; DREB1C; FTQ4 | 9.48700269 | 0.000000e+00 |
+| AT4G25480 | ATCBF3; CBF3; DREB1A | 9.62767279 | 1.573077e-109 |
+
 
 
 > 2. Walk through your mapping qc and featureCounts output. What fraction of reads mapped uniquely? Is anything in those numbers a red flag, and how would you know? What percent of reads are unmapped, multimapping and no feature? What do each of these categories mean? Is anything in those numbers a red flag, and how would you know?
