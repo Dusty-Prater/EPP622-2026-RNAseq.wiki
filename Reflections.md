@@ -25,6 +25,13 @@ I took the `star_featurecounts_results_annotated.csv` and filtered it in R to on
 
 > 2. Walk through your mapping qc and featureCounts output. What fraction of reads mapped uniquely? Is anything in those numbers a red flag, and how would you know? What percent of reads are unmapped, multimapping and no feature? What do each of these categories mean? Is anything in those numbers a red flag, and how would you know?
 
+When looking at our MultiQC file from Star, it looks like we had pretty conssitent read mapping across samples (~97% give or take). Similalrly we had around 1% of reads be unmapped because they were too short. I do see some vairablity in total read count, but it seems like that wasn't too concerning. I might be concerned if I had one sample that generated a lot more or a lot less reads, as we are mapping data from the same species to the same reference genome. 
+
+When I look at the MultiQC file for Feature Counts, we have good assignment overall (around 96% across samples). We do have around 3% total for unassigned reads. The different categories are explaining the different reasons why some reads didn't get assigned to a specific gene. For **multimapping**, the software is saying a given read maps to two or more different locations in the genome, so it can't confidently say which gene it came from. For **no features**, this means that our read doesn't map to a known gene region, so it could be some kind of RNA contamination or from a undiscovered gene. 
+
+When I look at our CSV file, I see pretty consistent things, except for some *NA*s scattered about. I am not sure if it is a software quirk or something biological. Like the first gene I pulled was `gene-AT1G01046` that had NA's for microRNA of unknown function. Given that, I am thinking that this gene was very lowly expressed to the point where it wasn't registering on our log scale.  
+
+
 > 3. Look at your PCA or sample-distance plot. Do the samples group by treatment? If a replicate misbehaves in an RNASeq analysis, what would you do about it in a real project and what are the consequences of dropping it?
 
 Looking at our PCA, we see a strong separation of the two treatments into two groups which align with our time treatment, with a shocking 96% variance explained by PC1. PC2 is less impressive with 3% variation explained, but it is trying to tease apart the samples from the initial time treatment. 
