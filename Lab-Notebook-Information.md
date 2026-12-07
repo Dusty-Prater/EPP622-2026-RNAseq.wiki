@@ -1094,6 +1094,9 @@ gsea <- gseGO(geneList=gene_list,
 dotplot(gsea, showCategory=10, split=".sign") + facet_grid(.~.sign)
 
 ```
+<img width="387" height="386" alt="image" src="https://github.com/user-attachments/assets/fa349a8f-a800-4eeb-9904-9a6a2405cf27" />
+
+[Link to PDF]()
 
 
 ```{r}
@@ -1101,6 +1104,10 @@ dotplot(gsea, showCategory=10, split=".sign") + facet_grid(.~.sign)
 ridgeplot(gsea) + labs(x = "enrichment distribution")
 
 ```
+<img width="365" height="365" alt="image" src="https://github.com/user-attachments/assets/65d0b1eb-fa38-4156-9075-351888dfbe5e" />
+
+[Link to PDF]()
+
 
 # Results Summarized
 
