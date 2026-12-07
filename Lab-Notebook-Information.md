@@ -675,6 +675,8 @@ samples
 
 #### Build the DESeq2 object
 
+This is the set of steps that actual builds our model. We will also do a quick Quality Control step to make sure our data "look right".  
+
 
 ```{r}
 dds <- DESeqDataSetFromMatrix(
@@ -709,17 +711,54 @@ res <- results(dds)
 head(res)
 ```
 
+And we get ... 
+
+
+```{r}
+## log2 fold change (MLE): time 3h vs 0h 
+## Wald test p-value: time 3h vs 0h 
+## DataFrame with 6 rows and 6 columns
+##                  baseMean log2FoldChange     lfcSE      stat     pvalue
+##                 <numeric>      <numeric> <numeric> <numeric>  <numeric>
+## gene-AT1G01010  614.15923     -0.1428600 0.1049324 -1.361448 0.17337203
+## gene-AT1G01020  642.99795     -0.0932285 0.1046000 -0.891286 0.37277573
+## gene-AT1G03987    0.00000             NA        NA        NA         NA
+## gene-AT1G01030  271.63232      0.4499450 0.1510182  2.979410 0.00288804
+## gene-AT1G01040 2120.01043      0.0687299 0.0676306  1.016254 0.30950859
+## gene-AT1G03993    1.81673      2.0912891 1.9489963  1.073008 0.28326742
+##                     padj
+##                <numeric>
+## gene-AT1G01010 0.3160876
+## gene-AT1G01020 0.5463496
+## gene-AT1G03987        NA
+## gene-AT1G01030 0.0107309
+## gene-AT1G01040 0.4811333
+## gene-AT1G03993 0.4519119
+```
+
+And lets run a summary ...
+
 ```{r}
 summary(res)
 ```
+```{text}
+## 
+## out of 26059 with nonzero total read count
+## adjusted p-value < 0.1
+## LFC > 0 (up)       : 4886, 19%
+## LFC < 0 (down)     : 4501, 17%
+## outliers [1]       : 12, 0.046%
+## low counts [2]     : 2490, 9.6%
+## (mean count < 2)
+## [1] see 'cooksCutoff' argument of ?results
+## [2] see 'independentFiltering' argument of ?results
 
+```
 
 
 ```{r}
 # order the results by smallest padj, then largest absolute log change
 res_ord <- res[order(res$padj, -abs(res$log2FoldChange)),]
-head(res_ord)
-
 ```
 
 ##### Save for safety
@@ -783,6 +822,10 @@ plotMA(res_time, ylim=c(-12,12))
 
 ##### Volcano Plots
 
+These are fun plots that show how all our expressed genes fall out statistically. The vertical axis shows the significance of each expressed gene (the higher the point, the smaller the p-value), and the x-axis shows the log fold expression change (a decreased expression on the left and an increased expression on the right). This often produces an image that looks like an erupting volcano, and we are often most interested in the genes that furthest from 0 on both axes. 
+
+Here is how we can make a default one.  
+
 ```{r}
 res_sig <- as.data.frame(res[ which(res$padj < 0.05),])
 
@@ -806,7 +849,7 @@ EnhancedVolcano(res, x = 'log2FoldChange',
 <img width="710" height="416" alt="image" src="https://github.com/user-attachments/assets/0b294f26-85f4-44e7-990b-f4a7692d9fc3" />
 
 
-https://bioconductor.org/packages/3.23/bioc/vignettes/EnhancedVolcano/inst/doc/EnhancedVolcano.html#modify-cut-offs-for-log2fc-and-p-value-specify-title-adjust-point-and-label-size 
+But there are lots of ways we can edit this figure. Here are some changes I made using the help of this [website](https://bioconductor.org/packages/3.23/bioc/vignettes/EnhancedVolcano/inst/doc/EnhancedVolcano.html#modify-cut-offs-for-log2fc-and-p-value-specify-title-adjust-point-and-label-size) 
 
 
 ```{r}
@@ -826,6 +869,8 @@ EnhancedVolcano(res, x = 'log2FoldChange',
 
 ##### Single Gene Count Comparison
 
+Here is how you can look at one particular gene to see what it is doing (maybe you had a hypothesis about one gene in particular). 
+
 ```{r}
 # create a plot for a single gene using the normalized counts
 plotCounts(dds, gene="gene-AT4G25480", intgroup="time")
@@ -837,6 +882,8 @@ plotCounts(dds, gene="gene-AT4G25480", intgroup="time")
 
 
 ##### Heat Maps
+
+Heat maps are fun plots that show broad patterns across many data points. Here we are going to look at the top 20 most differentially expressed genes (ideally, we would want to see some genes associated with cold stress upregulated). 
 
 **Top 20 Genes**
 
@@ -860,6 +907,7 @@ pheatmap(mat, cluster_rows=TRUE, show_rownames=TRUE,
 
 <img width="659" height="392" alt="image" src="https://github.com/user-attachments/assets/d0417653-1e49-4fbe-95b0-e4ab123a1d60" />
 
+You can edit this, for looking at the top N genes by editing the following. 
 
 
 **Top 50 Genes**
@@ -882,6 +930,8 @@ pheatmap(mat, cluster_rows=TRUE, show_rownames=TRUE,
 
 
 ##### Cool interactive step
+
+This is a cool function that plots your data and lets you interact with your data points. This is very hand if you have a handful of genes that are acting weird (super highly expressed or not following a pattern) so you can go in and do diagnostics. 
 
 ```{r, eval=FALSE}
 plotMA(res_time, ylim=c(-12,12))
