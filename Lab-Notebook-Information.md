@@ -568,7 +568,9 @@ Okay, now that we have a raw count file of how many times a gene was expressed, 
 * Working directory: `/lustre/isaac24/proj/UTK0505/dprater6/rna-seq/analysis/04_deseq2`  
 * Leave the rest alone
 
-Once R loaded up, I made a markdown document (as I prefer it to the R script). I have included a copy of the Rmd file here and the knitted html file here. I will also include my code below with some additional commentary. I saved all the figures as PDF files (`scp isaac:/lustre/isaac24/proj/UTK0505/dprater6/rna_seq/analysis/04_deseq2/*.pdf ./`) and will insert them below the appropriate code chunks. 
+Once R loaded up, I made a markdown document (as I prefer it to the R script). I have included a copy of the Rmd file [here](https://github.com/Dusty-Prater/EPP622-2026-RNAseq/blob/main/RNA-seq_04_deseq2_DRP.Rmd) and the knitted html file [here](https://github.com/Dusty-Prater/EPP622-2026-RNAseq/blob/main/RNA-seq_04_deseq2_DRP.html). 
+
+I will also include my code below with some additional commentary. I saved all the figures as PDF files (`scp isaac:/lustre/isaac24/proj/UTK0505/dprater6/rna_seq/analysis/04_deseq2/*.pdf ./`) and will insert them below the appropriate code chunks. 
 
 ### R Commands
 
@@ -770,7 +772,7 @@ write.csv(res_ord, file="star_featurecounts_results.csv")
 
 #### Variance Stablizing Transformation
 
-So all of our data we just worked with is worthless beyond this step. To get it to something usable (like a PCA), we need to do some transformations. 
+So all of our data we just worked with is worthless beyond this step. To get it to something usable (like information to make a PCA), we need to do some transformations. 
 
 
 ##### PCA 
@@ -807,7 +809,7 @@ plotMA(res_time, ylim=c(-12,12))
 
 <img width="629" height="373" alt="image" src="https://github.com/user-attachments/assets/c40e342f-51c9-471c-8d9c-47cebc5c965a" />
 
-
+[Link to PDF](https://github.com/Dusty-Prater/EPP622-2026-RNAseq/blob/main/MA_plot_1_pretty.pdf)
 
 ```{r}
 # now create a contrast in the opposite direction
@@ -819,6 +821,7 @@ plotMA(res_time, ylim=c(-12,12))
 
 <img width="548" height="335" alt="image" src="https://github.com/user-attachments/assets/d69a437d-78f9-462b-84b5-243096b4e635" />
 
+[Link to PDF](https://github.com/Dusty-Prater/EPP622-2026-RNAseq/blob/main/MA_plot_2_pretty.pdf)
 
 ##### Volcano Plots
 
@@ -848,6 +851,7 @@ EnhancedVolcano(res, x = 'log2FoldChange',
 
 <img width="710" height="416" alt="image" src="https://github.com/user-attachments/assets/0b294f26-85f4-44e7-990b-f4a7692d9fc3" />
 
+[Link to PDF](https://github.com/Dusty-Prater/EPP622-2026-RNAseq/blob/main/Volcano_plot_ugly.pdf)
 
 But there are lots of ways we can edit this figure. Here are some changes I made using the help of this [website](https://bioconductor.org/packages/3.23/bioc/vignettes/EnhancedVolcano/inst/doc/EnhancedVolcano.html#modify-cut-offs-for-log2fc-and-p-value-specify-title-adjust-point-and-label-size) 
 
@@ -866,6 +870,8 @@ EnhancedVolcano(res, x = 'log2FoldChange',
 
 <img width="773" height="466" alt="image" src="https://github.com/user-attachments/assets/dc47d860-64ca-4d47-b195-49f29ee0b3db" />
 
+[Link to PDF](https://github.com/Dusty-Prater/EPP622-2026-RNAseq/blob/main/Volcano_plot_pretty.pdf)
+
 
 ##### Single Gene Count Comparison
 
@@ -879,7 +885,7 @@ plotCounts(dds, gene="gene-AT4G25480", intgroup="time")
 
 <img width="786" height="459" alt="image" src="https://github.com/user-attachments/assets/e29737d1-e56c-446b-ba87-2f95d61db99f" />
 
-
+[Link to PDF](https://github.com/Dusty-Prater/EPP622-2026-RNAseq/blob/main/gene-AT4G25480_normalized_count_plot.pdf)
 
 ##### Heat Maps
 
@@ -907,6 +913,9 @@ pheatmap(mat, cluster_rows=TRUE, show_rownames=TRUE,
 
 <img width="659" height="392" alt="image" src="https://github.com/user-attachments/assets/d0417653-1e49-4fbe-95b0-e4ab123a1d60" />
 
+[Link to PDF](https://github.com/Dusty-Prater/EPP622-2026-RNAseq/blob/main/Heat_map_plot_top_20_genes_pretty.pdf)
+
+
 You can edit this, for looking at the top N genes by editing the following. 
 
 
@@ -928,6 +937,7 @@ pheatmap(mat, cluster_rows=TRUE, show_rownames=TRUE,
 
 <img width="641" height="433" alt="image" src="https://github.com/user-attachments/assets/767a5d99-9901-4b4e-8916-0326c6c48160" />
 
+[Link to PDF](https://github.com/Dusty-Prater/EPP622-2026-RNAseq/blob/main/Heat_map_plot_top_50_genes_pretty.pdf)
 
 ##### Cool interactive step
 
