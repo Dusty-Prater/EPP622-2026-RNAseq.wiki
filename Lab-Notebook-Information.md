@@ -1114,6 +1114,7 @@ ridgeplot(gsea) + labs(x = "enrichment distribution")
 * Path to MultiQC File for Raw Reads: `/lustre/isaac24/proj/UTK0505/dprater6/rna_seq/analysis/01_fastqc/multiqc_report.html`
 * Path to samtools Files for Mapping Stats: `/lustre/isaac24/proj/UTK0505/dprater6/rna_seq/analysis/02_star/`
 * Path to MultiQC File for Mapping Stats: `/lustre/isaac24/proj/UTK0505/dprater6/rna_seq/analysis/02_star/multiqc_report.html`
+* Path for DESeq2 Results Table: `/lustre/isaac24/proj/UTK0505/dprater6/rna_seq/analysis/04_deseq2/star_featurecounts_sig_results.csv `
 
 
 
