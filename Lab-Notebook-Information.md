@@ -565,7 +565,7 @@ Okay, now that we have a raw count file of how many times a gene was expressed, 
 * QOS: short
 * Hours: 3
 * Cores: 4
-* Working directory: `/lustre/isaac24/proj/UTK0505/dprater6/04_deseq2`  
+* Working directory: `/lustre/isaac24/proj/UTK0505/dprater6/rna-seq/analysis/04_deseq2`  
 * Leave the rest alone
 
 Once R loaded up, I made a markdown document (as I prefer it to the R script). I have included a copy of the Rmd file here and the knitted html file here. I will also include my code below with some additional commentary. I saved all the figures as PDF files (`scp isaac:/lustre/isaac24/proj/UTK0505/dprater6/rna_seq/analysis/04_deseq2/*.pdf ./`) and will insert them below the appropriate code chunks. 
@@ -941,6 +941,154 @@ idx <- identify(res$baseMean, res$log2FoldChange)
 
 # now see the gene name of that point
 rownames(res)[idx]
+
+```
+
+
+## Step 5: Gene Ontology (one step further)
+
+Okay, so now that we have these stats, we want to see the bigger biological picture. We are going to do this through R Studio on Issac on Demand. So we will be using a **new directory** and the following parameters. 
+
+Okay, now that we have a raw count file of how many times a gene was expressed, we can jump into `R` and start analyzing the data. You could probably download the files onto your local computer and work with them (since they are relatively small), but I used **[ISAAC On-Demand](https://login2.isaac.utk.edu/pun/sys/dashboard)** with the following parameters: 
+
+* Account: ISAAC-UTK0505
+* Partition: short
+* QOS: short
+* Hours: 3
+* Cores: 4
+* Working directory: `/lustre/isaac24/proj/UTK0505/dprater6/rna_seq/analysis/05_GO_lab/`  
+* Leave the rest alone
+
+### R Commands
+
+#### Library Set Up and Sanity Checks
+
+```{r}
+# Manually tell RStudio Server where to find the pre-installed R Packages
+.libPaths(c("/lustre/isaac24/proj/UTK0505/module4_rnaseq_data/R"))
+
+# Load up the packages
+library(clusterProfiler)
+library(enrichplot)
+library(tidyverse)
+library(pathview)
+library(DOSE)
+library(gage)
+library(pathview)
+library("org.At.tair.db", character.only = TRUE)
+```
+
+```{r}
+# confirm you've loaded up the Arabidopsis Database for GO
+keytypes(org.At.tair.db)
+
+```
+#### Import and Wrangle DGE data
+
+Just going to grab our data from the previous step and make a new copy of our results that have some more information attached. 
+
+
+```{r}
+# open the full results file from previous lab
+df = read.csv("../04_deseq2/star_featurecounts_results.csv", header=TRUE)
+
+# rename the former row variable (called X by default) to "gene"
+names(df)[names(df) == "X"] <- "gene"
+
+# make a new gene names column ("Name") by stripping off the "gene-" prefix using gsub function
+df$Name <- sub("^gene-", "", df$gene)
+
+
+
+anno <- AnnotationDbi::select(
+  org.At.tair.db,
+  keys      = unique(df$Name),
+  keytype   = "TAIR",
+  columns   = c("SYMBOL", "GENENAME")
+) %>%
+  group_by(TAIR) %>%
+  summarise(
+    gene_name        = paste(unique(na.omit(SYMBOL)), collapse = "; "),
+    gene_description = paste(unique(na.omit(GENENAME)), collapse = "; "),
+    .groups = "drop"
+  )
+
+df <- merge(df, anno, by.x = "Name", by.y = "TAIR", all.x = TRUE, sort = FALSE)
+df <- df[order(df$padj), ]  # or match back to your original order if preferred
+
+# replace empty strings (no annotation found) with NA
+df$gene_name[df$gene_name == ""] <- NA
+df$gene_description[df$gene_description == ""] <- NA
+
+## we need the symbols too
+symbols <- AnnotationDbi::select(
+  org.At.tair.db,
+  keys     = df$Name,
+  keytype  = "TAIR",
+  columns  = c("SYMBOL")
+) %>%
+  group_by(TAIR) %>%
+  summarise(symbol = paste(unique(na.omit(SYMBOL)), collapse = "; "), .groups = "drop")
+
+df <- merge(df, symbols, by.x = "Name", by.y = "TAIR", all.x = TRUE)
+
+
+
+glimpse(df)
+
+# write file with extra information
+write.csv(df, "star_featurecounts_results_annotated.csv", row.names = FALSE)
+
+```
+
+#### process df into a list of genes with log fold changes
+
+
+```{r}
+# manually make a list of the log2fold change values only, starting number of genes
+l2f_gene_list <- df$log2FoldChange
+length(l2f_gene_list)
+
+# make this a named list by adding the Name column (in same order as list we just made)
+names(l2f_gene_list) <- df$Name
+
+# remove any missing genes from our list, we didn't lose any genes
+gene_list<-na.omit(l2f_gene_list)
+length(l2f_gene_list)
+
+# sort the list from greatest to least log2fold change values (this is critical!)
+gene_list = sort(gene_list, decreasing = TRUE)
+
+glimpse(gene_list)
+```
+
+
+
+
+
+#### GO Approach
+
+We want to see if GO terms found in our genes tend to cluster near the top or bottom of our list (recall we just sorted it) ont = "ALL" means we want biological, molecular, and cellular terms, min and max GSS (gene set size) determine how small and large clusters of terms to the minGSS value here is rather low, but we have a stringent pvalueCutoff and use multiple testing correction (pAdjustMethod)
+
+```{r}
+gsea <- gseGO(geneList=gene_list,
+              ont ="ALL",
+              keyType = "TAIR",
+              minGSSize = 10,
+              maxGSSize = 1000,
+              pvalueCutoff = 0.01,
+              verbose = TRUE,
+              OrgDb = org.At.tair.db,
+              pAdjustMethod = "BH")
+
+dotplot(gsea, showCategory=10, split=".sign") + facet_grid(.~.sign)
+
+```
+
+
+```{r}
+# optional, but useful, plots
+ridgeplot(gsea) + labs(x = "enrichment distribution")
 
 ```
 
