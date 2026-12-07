@@ -45,3 +45,10 @@ It looks like we have tighter grouping of samples in our 3 hr treatment than 0 h
 
 
 > 4. Counting reads per gene requires an annotation. Name one specific way your annotation choice (its completeness, how it handles isoforms, how reads on feature boundaries are assigned) could change which genes come out significant.
+
+There are three big decisions your read counting software can influence your results, read completeness, isoform handling, and counting feature boundaries. 
+
+For Read Completeness, this is largely influenced by how strict your counter is. If it is very strict, it will only count a read that maps within a known gene region. If it maps partially on a region, an intersection strict counter, relative to an intersection non-empty counter, will count it as a non-feature; this is also true if the read has intron material that has yet to be spliced out. The strict counter could overlook some reads that have yet to be fully processed or don't perfectly match with your genome; I could see this being a bit of a problem if your reference genome is from a different species, so your species may have a bit of a longer gene than the reference genome. 
+
+Also, you need to consider how the software handles overlapping of genes. The strict and non-empty counters will generally take a read and assign it only if there is a bit of overhang on either side of the ambiguous region. If the read falls fully within an ambiguous stretch of DNA or if it maps to more than one region, then it will not count it. I could see this being a problem where you are getting reads of particular genes, but they have regions that map ambiguously or overlap with other genes and thus don't show up in the expression analysis. 
+
