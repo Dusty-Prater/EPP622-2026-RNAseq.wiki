@@ -1,8 +1,8 @@
 ## Lab Notebook Information
 
-* Name: 
-* Server: 
-* GitHub Wiki URL: 
+* Name: Dusty Prater
+* Server: Isaac
+* GitHub Wiki URL: https://github.com/Dusty-Prater/EPP622-2026-RNAseq/wiki
 * Working Directory: `/lustre/isaac24/proj/UTK0505/dprater6/rna_seq`
 
 
