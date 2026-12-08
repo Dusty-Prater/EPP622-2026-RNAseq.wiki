@@ -960,7 +960,7 @@ rownames(res)[idx]
 
 Okay, so now that we have these stats, we want to see the bigger biological picture. We are going to do this through R Studio on Issac on Demand. So we will be using a **new directory** and the following parameters. 
 
-Okay, now that we have a raw count file of how many times a gene was expressed, we can jump into `R` and start analyzing the data. You could probably download the files onto your local computer and work with them (since they are relatively small), but I used **[ISAAC On-Demand](https://login2.isaac.utk.edu/pun/sys/dashboard)** with the following parameters: 
+I have linked my Rmd file [here](https://github.com/Dusty-Prater/EPP622-2026-RNAseq/blob/main/RNA-seq_GO_lab_DRP.Rmd) and my HTML output [here](https://github.com/Dusty-Prater/EPP622-2026-RNAseq/blob/main/RNA-seq_GO_lab_DRP.html). 
 
 * Account: ISAAC-UTK0505
 * Partition: short
