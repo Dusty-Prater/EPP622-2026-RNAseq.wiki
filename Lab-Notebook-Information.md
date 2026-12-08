@@ -6,7 +6,8 @@
 * Working Directory: `/lustre/isaac24/proj/UTK0505/dprater6/rna_seq`
 
 
-<img width="128" height="109" alt="image" src="https://github.com/user-attachments/assets/70e99bae-1d9e-43d0-85b0-25301bc7f7af"  alt="Description of the figure" width="400" align="left">
+
+<img width="128" height="109" alt="image" src="https://github.com/user-attachments/assets/0f4befd0-2609-40d8-87c4-e1e211044a87"  alt="Description of the figure" width="400" align="left">
 
 Summary of Notebook. 
 
