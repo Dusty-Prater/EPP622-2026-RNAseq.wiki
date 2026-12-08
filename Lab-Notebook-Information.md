@@ -9,7 +9,7 @@
 
 <img width="128" height="109" alt="image" src="https://github.com/user-attachments/assets/0f4befd0-2609-40d8-87c4-e1e211044a87"  alt="Description of the figure" width="400" align="left">
 
-Summary of Notebook. 
+This notebook holds all my code for analyzing the RNA-seq data for a frost experiment involving *Arabidopsis thaliana* (Photo Credit to Alan Cressler). We will be using a mix of softwares to process and analyze the data, inlcuding some interactive steps in R studio.  
 
 
 <br clear="all">
@@ -18,8 +18,8 @@ Summary of Notebook.
 
 
 > *"The warnings come after the spells."*
-Statement about issues encountered or any possible limitations (i.e. can this work on every data type. 
- 
+
+I really didn't have any issues running the following code. There was one code chunk in Step 4 that is interactive that did kick me out of R Studio, but I eventually got it to work.  
 
 <br clear="all">
 
